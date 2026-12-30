@@ -1,20 +1,1046 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AURA 蒔光｜山景暖光現代鄉居民宿</title>
-<style>
-*{margin:0;box-sizing:border-box}body{font-family:"Noto Serif TC",serif;color:#3b332a;background:#faf6ef;line-height:1.8}
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:2rem;background:linear-gradient(160deg,#f7e8d0,#e9d5b8 45%,#b7c4a8)}
-.hero h1{font-size:clamp(2.5rem,8vw,5rem);letter-spacing:.3em;color:#6b543a}.hero p{font-size:clamp(1rem,3vw,1.4rem);letter-spacing:.2em}
-section{max-width:960px;margin:auto;padding:4rem 1.5rem}h2{letter-spacing:.2em;color:#6b543a;margin-bottom:1rem}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}.card{background:#fff;border-radius:16px;padding:1.5rem;box-shadow:0 8px 30px rgba(107,84,58,.12)}
-footer{text-align:center;padding:2rem;background:#6b543a;color:#faf6ef;letter-spacing:.15em}
-.btn{display:inline-block;margin-top:2rem;padding:.8rem 2.2rem;border:1px solid #6b543a;border-radius:999px;color:#6b543a;text-decoration:none}
-</style></head><body>
-<header class="hero"><h1>AURA 蒔光</h1><p>山景暖光・現代鄉居</p><a class="btn" href="#about">探索蒔光</a></header>
-<section id="about"><h2>關於蒔光</h2><p>在山與光之間，留一段慢下來的時間。AURA 蒔光以現代鄉居的簡約，迎接每一位想靠近自然的旅人。</p></section>
-<section><h2>房型介紹</h2><div class="cards">
-<div class="card"><h3>山景雙人房</h3><p>面向山景的大面窗，清晨被暖光喚醒。</p></div>
-<div class="card"><h3>暖光家庭房</h3><p>寬敞舒適，適合全家一起的假期。</p></div>
-<div class="card"><h3>蒔光套房</h3><p>獨立露台與浴缸，獨享山間夕陽。</p></div></div></section>
-<section><h2>訂房資訊</h2><p>入住時間 15:00 後／退房時間 11:00 前。詳細房價與空房，請來電或私訊洽詢。</p></section>
-<footer>AURA 蒔光｜山景暖光現代鄉居民宿</footer></body></html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA 蒔光｜山景暖光現代鄉居民宿</title>
+    <meta name="description" content="隱於蒼翠山巒與夕陽暖光裡的現代鄉居民宿。伴隨山泉石池水瀑與手沖精品咖啡香氣，收藏一段靜謐蒔光。">
+    <!-- Open Graph 社群分享預覽設定 (LINE / Facebook 分享網址時顯示) -->
+    <meta property="og:title" content="AURA 蒔光｜山景暖光現代鄉居民宿">
+    <meta property="og:description" content="在蒼翠山巒與夕陽暖光裡，收藏一段靜謐蒔光。提供雙人水岸景觀房、閣樓套房與 12 人莊園包棟。">
+    <meta property="og:image" content="山景暖光現代鄉居民宿_2.png">
+    <meta property="og:type" content="website">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans TC / Noto Serif TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                        serif: ['Noto Serif TC', 'serif'],
+                    },
+                    colors: {
+                        aura: {
+                            50: '#FCF9F2',
+                            100: '#F6EFE0',
+                            200: '#EADBC0',
+                            300: '#DBC093',
+                            400: '#C69D5E',
+                            500: '#AE7D35', /* 核心古銅金色，呼應 LOGO */
+                            600: '#966626',
+                            700: '#784E1F',
+                            800: '#5E3E1C',
+                            900: '#493118',
+                        },
+                        slatewood: {
+                            800: '#2A3036',
+                            900: '#1D2226',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-aura-50 text-stone-800 font-sans antialiased selection:bg-aura-200 selection:text-aura-900">
+
+    <!-- 頂部導覽列 -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-white/90 backdrop-blur-md border-b border-aura-200/60 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- 品牌 LOGO 區塊 (優先讀取上傳圖檔，若預覽沙盒無法直接讀取本地路徑則無縫呈現同款向量 SVG) -->
+                <a href="#hero" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="relative flex items-center">
+                        <!-- 使用者上傳的 LOGO 圖檔 -->
+                        <img
+                            id="brand-logo-img"
+                            src="Gemini_Generated_Image_46214b6e2027b13b.jpeg"
+                            alt="AURA 蒔光 LOGO"
+                            class="h-14 w-auto object-contain rounded-lg hidden"
+                            onload="this.classList.remove('hidden'); document.getElementById('brand-logo-svg').classList.add('hidden');"
+                            onerror="this.classList.add('hidden'); document.getElementById('brand-logo-svg').classList.remove('hidden');"
+                        >
+                        <!-- 1:1 精緻還原 AURA 蒔光 葉片與暖煙向量 LOGO 備援 -->
+                        <div id="brand-logo-svg" class="flex items-center gap-3">
+                            <svg class="w-11 h-11 text-aura-500 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- 左側葉片外輪廓與底部交織迴圈 -->
+                                <path d="M52 88 C32 78 24 56 31 37 C34 29 41 21 44 18 C45 27 52 35 56 44 C61 55 60 68 56 76" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <!-- 葉脈主軸延伸至底部小圈並連結右側香氣暖煙 -->
+                                <path d="M42 36 C43 56 49 77 58 92 C61 97 64 103 61 105 C58 106 56 99 58 92 C61 81 71 75 82 69 C96 61 100 46 90 37 C83 31 70 33 66 24 C63 17 73 12 71 5 C69 2 67 2 66 2 C68 7 60 12 56 18 C51 26 55 37 68 40 C82 43 87 54 78 65" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <!-- 葉片側脈 -->
+                                <path d="M31 46 C37 52 43 55 46 59" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/>
+                                <path d="M55 47 C54 55 50 61 49 67" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/>
+                                <!-- 右上方第二縷細緻暖煙 -->
+                                <path d="M77 27 C73 23 75 18 79 14 C82 11 82 7 79 4 C85 8 85 15 80 20 C77 23 76 26 78 28" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <div class="flex flex-col">
+                                <span class="text-xl sm:text-2xl tracking-wider font-semibold text-aura-600">AURA <span class="font-serif font-normal">蒔光</span></span>
+                                <span class="text-[11px] tracking-[0.22em] text-stone-500">MOUNTAIN RETREAT</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 桌面版選單 -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-sm font-medium text-stone-600 hover:text-aura-600 transition-colors">關於蒔光</a>
+                    <a href="#rooms" class="text-sm font-medium text-stone-600 hover:text-aura-600 transition-colors">山居房型</a>
+                    <a href="#experiences" class="text-sm font-medium text-stone-600 hover:text-aura-600 transition-colors">莊園體驗</a>
+                    <a href="#reviews" class="text-sm font-medium text-stone-600 hover:text-aura-600 transition-colors">旅人絮語</a>
+                    <a href="#location" class="text-sm font-medium text-stone-600 hover:text-aura-600 transition-colors">交通資訊</a>
+                </nav>
+
+                <!-- 右側功能按鈕 -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button
+                        id="preview-upload-btn-desktop"
+                        onclick="openImageUploaderModal()"
+                        title="在瀏覽器預覽載入您電腦中的原圖"
+                        class="px-3.5 py-2 text-xs font-medium text-aura-700 bg-aura-100/80 hover:bg-aura-200/80 rounded-full transition-colors flex items-center gap-1.5"
+                    >
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        載入原圖預覽
+                    </button>
+                    <a
+                        href="#booking-bar"
+                        class="px-5 py-2.5 text-sm font-medium text-white bg-aura-500 hover:bg-aura-600 rounded-full shadow-sm hover:shadow transition-all"
+                    >
+                        立即預約入住
+                    </a>
+                </div>
+
+                <!-- 手機版選單按鈕 -->
+                <div class="flex items-center gap-2 md:hidden">
+                    <button
+                        id="preview-upload-btn-mobile"
+                        onclick="openImageUploaderModal()"
+                        class="p-2 text-aura-700 bg-aura-100 rounded-xl text-xs font-medium"
+                        aria-label="載入原圖"
+                    >
+                        換圖
+                    </button>
+                    <button
+                        id="mobile-menu-btn"
+                        onclick="toggleMobileMenu()"
+                        class="p-2.5 rounded-xl text-stone-700 hover:bg-aura-100 focus:outline-none"
+                        aria-label="開啟選單"
+                    >
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 手機版下拉選單 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-aura-100 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <a href="#about" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-aura-50 hover:text-aura-600">關於蒔光</a>
+            <a href="#rooms" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-aura-50 hover:text-aura-600">山居房型</a>
+            <a href="#experiences" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-aura-50 hover:text-aura-600">莊園體驗</a>
+            <a href="#reviews" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-aura-50 hover:text-aura-600">旅人絮語</a>
+            <a href="#location" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-stone-700 hover:bg-aura-50 hover:text-aura-600">交通資訊</a>
+            <div class="pt-2">
+                <a href="#booking-bar" onclick="toggleMobileMenu()" class="block w-full text-center px-5 py-3 rounded-xl text-base font-medium text-white bg-aura-500 hover:bg-aura-600 shadow-sm">
+                    立即預約入住
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主視覺 Hero Section (使用您上傳的山景暖光現代鄉居民宿圖片) -->
+    <section id="hero" class="relative pt-20 min-h-[88vh] flex items-center justify-center overflow-hidden">
+        <!-- 背景民宿主圖 -->
+        <div class="absolute inset-0 z-0">
+            <img
+                id="hero-guesthouse-img"
+                src="山景暖光現代鄉居民宿_2.png"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=2000&q=85';"
+                alt="AURA 蒔光 山景暖光現代鄉居民宿"
+                class="w-full h-full object-cover object-center scale-105 transition-transform duration-1000"
+            >
+            <!-- 柔和漸層遮罩，確保文字清晰同時保留夕陽山景與暖光木門細節 -->
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-stone-900/35 to-stone-900/25"></div>
+        </div>
+
+        <!-- 主視覺文案內容 -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 w-full flex flex-col items-center text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-aura-100 text-xs sm:text-sm tracking-widest uppercase mb-6">
+                <span class="w-2 h-2 rounded-full bg-aura-300 animate-pulse"></span>
+                AURA Mountain Villa &middot; 隱於山嵐間的暖光棲所
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-semibold text-white tracking-wide leading-tight max-w-4xl drop-shadow-sm">
+                在蒼翠山巒與夕陽暖光裡<br class="hidden sm:inline">收藏一段靜謐<span class="text-aura-200">蒔光</span>
+            </h1>
+
+            <p class="mt-6 text-base sm:text-lg text-stone-100/90 max-w-2xl leading-relaxed font-light">
+                伴隨百年老樹與山泉水瀑的潺潺低語，踏過庭園青石步徑，推開溫潤木門——一杯手沖精品咖啡與四季山居歲月，正靜候您的歸來。
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+                <a href="#rooms" class="px-7 py-3.5 rounded-full bg-aura-500 hover:bg-aura-600 text-white font-medium text-sm sm:text-base shadow-lg shadow-stone-950/30 transition-all">
+                    探索山居房型
+                </a>
+                <a href="#about" class="px-7 py-3.5 rounded-full bg-white/15 hover:bg-white/25 text-white backdrop-blur-md border border-white/30 font-medium text-sm sm:text-base transition-all">
+                    認識莊園美學
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 懸浮快速訂房試算列 -->
+    <section id="booking-bar" class="relative z-20 -mt-12 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-2xl shadow-xl border border-aura-100 p-5 sm:p-7">
+            <form id="quick-booking-form" onsubmit="handleBookingPreview(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+                <!-- 入住日期 -->
+                <div>
+                    <label for="checkin-date" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5">入住日期 Check-in</label>
+                    <input
+                        type="date"
+                        id="checkin-date"
+                        required
+                        onchange="updateEstimate()"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-aura-50/50 text-stone-800 text-sm focus:outline-none focus:ring-2 focus:ring-aura-400"
+                    >
+                </div>
+
+                <!-- 退房日期 -->
+                <div>
+                    <label for="checkout-date" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5">退房日期 Check-out</label>
+                    <input
+                        type="date"
+                        id="checkout-date"
+                        required
+                        onchange="updateEstimate()"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-aura-50/50 text-stone-800 text-sm focus:outline-none focus:ring-2 focus:ring-aura-400"
+                    >
+                </div>
+
+                <!-- 房型選擇 -->
+                <div>
+                    <label for="room-select" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5">選擇房型 Room</label>
+                    <select
+                        id="room-select"
+                        onchange="updateEstimate()"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-aura-50/50 text-stone-800 text-sm focus:outline-none focus:ring-2 focus:ring-aura-400"
+                    >
+                        <option value="5800" data-name="山嵐水岸雙人房">山嵐水岸雙人房 (NT$ 5,800/晚)</option>
+                        <option value="7200" data-name="樟樹夕照閣樓套房">樟樹夕照閣樓套房 (NT$ 7,200/晚)</option>
+                        <option value="9600" data-name="蒔光山景家庭四人房">蒔光山景家庭四人房 (NT$ 9,600/晚)</option>
+                        <option value="28800" data-name="莊園慢活包棟方案 (12人)">莊園慢活包棟方案 (NT$ 28,800/晚)</option>
+                    </select>
+                </div>
+
+                <!-- 入住人數 -->
+                <div>
+                    <label for="guest-count" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5">入住人數 Guests</label>
+                    <select
+                        id="guest-count"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 bg-aura-50/50 text-stone-800 text-sm focus:outline-none focus:ring-2 focus:ring-aura-400"
+                    >
+                        <option value="2 位大人">2 位大人</option>
+                        <option value="2 位大人 + 1 位孩童">2 位大人 + 1 位孩童</option>
+                        <option value="4 位大人">4 位大人</option>
+                        <option value="包棟團體 (8-12位)">包棟團體 (8-12位)</option>
+                    </select>
+                </div>
+
+                <!-- 查詢與即時試算按鈕 -->
+                <div>
+                    <div id="live-price-hint" class="text-xs text-aura-700 font-medium mb-1.5 text-right sm:text-left">
+                        預估總額：<span id="estimated-total" class="font-bold">NT$ 5,800</span> (1 晚)
+                    </div>
+                    <button
+                        type="submit"
+                        class="w-full py-2.5 px-5 rounded-xl bg-aura-500 hover:bg-aura-600 text-white font-medium text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
+                    >
+                        <span>查詢空房與預約</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- 關於蒔光 About Section (完全呼應您民宿圖片中的建築與庭園細節) -->
+    <section id="about" class="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- 左側圖片展示與品牌印記 -->
+            <div class="lg:col-span-7 relative">
+                <div class="rounded-2xl overflow-hidden shadow-xl border border-aura-200/60 bg-white">
+                    <img
+                        id="about-guesthouse-img"
+                        src="山景暖光現代鄉居民宿_2.png"
+                        onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1400&q=85';"
+                        alt="AURA 蒔光 庭園生態水池與現代斜頂建築"
+                        class="w-full h-[340px] sm:h-[440px] object-cover hover:scale-105 transition-transform duration-700"
+                    >
+                </div>
+                <!-- 浮動品牌美學小卡 -->
+                <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-right-6 bg-white/95 backdrop-blur-md p-5 rounded-2xl shadow-lg border border-aura-100 max-w-xs">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="w-8 h-8 rounded-full bg-aura-100 text-aura-600 flex items-center justify-center font-serif font-bold text-sm">蒔</span>
+                        <h3 class="font-serif font-semibold text-stone-800">山景暖光・現代鄉居</h3>
+                    </div>
+                    <p class="text-xs text-stone-600 leading-relaxed">
+                        深灰金屬斜屋頂與純白灰泥牆面，融入背後連綿青翠山脈；入夜後壁燈亮起琥珀暖光，映照一室溫馨。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 右側故事介紹 -->
+            <div class="lg:col-span-5 space-y-6">
+                <div class="inline-block px-3.5 py-1 rounded-full bg-aura-100 text-aura-700 text-xs font-semibold tracking-widest uppercase">
+                    OUR PHILOSOPHY
+                </div>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-stone-900 leading-snug">
+                    把時間還給山林，<br>把感官交給一杯手沖與微風
+                </h2>
+                <p class="text-stone-600 leading-relaxed text-sm sm:text-base">
+                    「AURA 蒔光」取自栽種美好時光之意。我們保留了庭園裡守護土地的大樹，引山泉入石砌生態池，讓旅人沿著草地上的圓石步徑緩步而入，在踏進實木大門前便卸下城市的喧囂。
+                </p>
+                <p class="text-stone-600 leading-relaxed text-sm sm:text-base">
+                    一樓大片落地玻璃窗將陽光與綠意引入長桌餐敘空間，二樓斜頂景觀窗則框住了整片遠山雲海。無論是清晨的莊園精品手沖咖啡，或是黃昏池畔的金色餘暉，每一刻都是專屬於您的蒔光。
+                </p>
+
+                <!-- 莊園四大亮點數據 -->
+                <div class="grid grid-cols-2 gap-4 pt-3">
+                    <div class="p-4 rounded-2xl bg-white border border-aura-100 shadow-sm">
+                        <div class="text-aura-600 font-serif text-xl font-bold">山泉水瀑池</div>
+                        <p class="text-xs text-stone-500 mt-1">天然原石堆疊與四季生態庭園</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-white border border-aura-100 shadow-sm">
+                        <div class="text-aura-600 font-serif text-xl font-bold">光影長桌廳</div>
+                        <p class="text-xs text-stone-500 mt-1">全景落地窗餐酒與手沖咖啡席</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 山居房型區塊 Rooms Section -->
+    <section id="rooms" class="py-20 bg-white border-y border-aura-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-xs font-semibold tracking-widest uppercase text-aura-600">SANCTUARY ROOMS</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-stone-900 mt-2">山居歲月・精選房型</h2>
+                </div>
+                <!-- 房型分類篩選器 -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterRooms('all')" data-filter="all" class="room-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-aura-500 text-white transition-all">
+                        全部房型
+                    </button>
+                    <button onclick="filterRooms('couple')" data-filter="couple" class="room-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-aura-50 text-stone-600 hover:bg-aura-100 transition-all">
+                        雙人靜謐
+                    </button>
+                    <button onclick="filterRooms('family')" data-filter="family" class="room-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-aura-50 text-stone-600 hover:bg-aura-100 transition-all">
+                        家庭與包棟
+                    </button>
+                </div>
+            </div>
+
+            <!-- 房型卡片列表 -->
+            <div id="rooms-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 房型 1 -->
+                <article data-category="couple" class="room-card group rounded-2xl bg-aura-50/60 border border-aura-100 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col">
+                    <div class="relative h-60 overflow-hidden">
+                        <img
+                            src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=900&q=80"
+                            onerror="this.src='https://placehold.co/800x500/F6EFE0/966626?text=AURA+Room+1'"
+                            alt="山嵐水岸雙人房"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-stone-900/75 backdrop-blur-sm text-white text-xs">
+                            1F 庭園水岸景觀
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-serif text-xl font-semibold text-stone-900">山嵐水岸雙人房</h3>
+                                <span class="text-xs text-aura-700 bg-aura-100 px-2.5 py-1 rounded-full">12 坪・一大床</span>
+                            </div>
+                            <p class="mt-3 text-sm text-stone-600 leading-relaxed">
+                                推開落地窗即見山泉石池與老樹綠蔭，配備原木溫潤家具、獨立石材泡澡浴缸與莊園手沖咖啡組。
+                            </p>
+                            <div class="mt-4 flex flex-wrap gap-2 text-xs text-stone-500">
+                                <span class="px-2.5 py-1 bg-white rounded-lg border border-stone-200/70">含雙人晨光早餐</span>
+                                <span class="px-2.5 py-1 bg-white rounded-lg border border-stone-200/70">精品濾掛選豆</span>
+                                <span class="px-2.5 py-1 bg-white rounded-lg border border-stone-200/70">景觀湯池</span>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-aura-200/50 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-stone-400 block">平日每晚</span>
+                                <span class="text-xl font-bold text-aura-600">NT$ 5,800</span>
+                            </div>
+                            <button
+                                onclick="selectRoomForBooking('5800')"
+                                class="px-4 py-2 rounded-xl bg-stone-900 hover:bg-aura-600 text-white text-xs sm:text-sm font-medium transition-colors"
+                            >
+                                選此房型預約
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 房型 2 (呼應建築二樓斜頂六格大窗) -->
+                <article data-category="couple" class="room-card group rounded-2xl bg-aura-50/60 border border-aura-100 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col">
+                    <div class="relative h-60 overflow-hidden">
+                        <img
+                            src="https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80"
+                            onerror="this.src='https://placehold.co/800x500/F6EFE0/966626?text=AURA+Loft+Suite'"
+                            alt="樟樹夕照閣樓套房"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-aura-600/90 backdrop-blur-sm text-white text-xs">
+                            人氣首選・2F 斜頂山景大窗
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-serif text-xl font-semibold text-stone-900">樟樹夕照閣樓套房</h3>
+                                <span class="text-xs text-aura-700 bg-aura-100 px-2.5 py-1 rounded-full">16 坪・特大床</span>
+                            </div>
+                            <p class="mt-3 text-sm text-stone-600 leading-relaxed">
+                                位於建築二樓斜頂核心位置，擁有標誌性六格黑框觀景大窗，可俯瞰整座庭園池畔與金色山谷夕照。
+                            </p>
+                            <div class="mt-4 flex flex-wrap gap-2 text-xs text-stone-500">
+                                <span class="px-2.5 py-1 bg-white rounded-lg border border-stone-200/70">含雙人晨光早餐</span>
+                                <span class="px-2.5 py-1 bg-white rounded-lg border border-stone-200/70">黑膠唱盤音響</span>
+                                <span class="px-2.5 py-1 bg-white rounded-lg border border-stone-200/70">觀星臥榻</span>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-aura-200/50 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-stone-400 block">平日每晚</span>
+                                <span class="text-xl font-bold text-aura-600">NT$ 7,200</span>
+                            </div>
+                            <button
+                                onclick="selectRoomForBooking('7200')"
+                                class="px-4 py-2 rounded-xl bg-stone-900 hover:bg-aura-600 text-white text-xs sm:text-sm font-medium transition-colors"
+                            >
+                                選此房型預約
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 房型 3 -->
+                <article data-category="family" class="room-card group rounded-2xl bg-aura-50/60 border border-aura-100 overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col">
+                    <div class="relative h-60 overflow-hidden">
+                        <img
+                            src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=900&q=80"
+                            onerror="this.src='https://placehold.co/800x500/F6EFE0/966626?text=AURA+Family+Suite'"
+                            alt="蒔光山景家庭四人房"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-stone-900/75 backdrop-blur-sm text-white text-xs">
+                            親友同遊・獨立茶席露台
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-serif text-xl font-semibold text-stone-900">蒔光山景家庭四人房</h3>
+                                <span class="text-xs text-aura-700 bg-aura-100 px-2.5 py-1 rounded-full">22 坪・兩大床</span>
+                            </div>
+                            <p class="mt-3 text-sm text-stone-600 leading-relaxed">
+                                寬敞通透的木質起居空間與私人山景茶席，適合家庭或三五好友共度靜謐夜晚，另提供 12 人莊園包棟預約。
+                            </p>
+                            <div class="mt-4 flex flex-wrap gap-2 text-xs text-stone-500">
+                                <span class="px-2.5 py-1 bg-white rounded-lg border border-stone-200/70">含四人旬味早餐</span>
+                                <span class="px-2.5 py-1 bg-white rounded-lg border border-stone-200/70">獨立山景露台</span>
+                                <span class="px-2.5 py-1 bg-white rounded-lg border border-stone-200/70">可升級包棟</span>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-aura-200/50 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs text-stone-400 block">平日每晚</span>
+                                <span class="text-xl font-bold text-aura-600">NT$ 9,600</span>
+                            </div>
+                            <button
+                                onclick="selectRoomForBooking('9600')"
+                                class="px-4 py-2 rounded-xl bg-stone-900 hover:bg-aura-600 text-white text-xs sm:text-sm font-medium transition-colors"
+                            >
+                                選此房型預約
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 莊園體驗與咖啡生活選物 Experiences Section (呼應 LOGO 的葉片與咖啡熱氣意象) -->
+    <section id="experiences" class="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <span class="text-xs font-semibold tracking-widest uppercase text-aura-600">CURATED MOMENTS</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-stone-900 mt-2">蒔光日常・五感莊園體驗</h2>
+            <p class="mt-4 text-stone-600 text-sm sm:text-base">
+                以「自然植萃」與「慢焙香氣」為靈感，從日出到星夜，為每位入住旅人準備了溫柔的生活儀式。
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- 體驗 1：精品手沖咖啡 -->
+            <div class="bg-white rounded-2xl p-7 border border-aura-100 shadow-sm hover:shadow-md transition-shadow">
+                <div class="w-12 h-12 rounded-2xl bg-aura-100 text-aura-600 flex items-center justify-center mb-5">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zm4-6v3m4-3v3m4-3v3"/>
+                    </svg>
+                </div>
+                <h3 class="font-serif text-xl font-semibold text-stone-900">晨光精品手沖咖啡席</h3>
+                <p class="mt-3 text-sm text-stone-600 leading-relaxed">
+                    每日早晨於一樓玻璃長桌餐廳，由主理人親自沖煮莊園淺中焙單品豆，伴隨山嵐水氣甦醒味蕾。
+                </p>
+                <span class="inline-block mt-4 text-xs font-medium text-aura-600">每日 08:00 – 10:30 房客免費享用</span>
+            </div>
+
+            <!-- 體驗 2：玻璃屋長桌旬味餐桌 -->
+            <div class="bg-white rounded-2xl p-7 border border-aura-100 shadow-sm hover:shadow-md transition-shadow">
+                <div class="w-12 h-12 rounded-2xl bg-aura-100 text-aura-600 flex items-center justify-center mb-5">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                </div>
+                <h3 class="font-serif text-xl font-semibold text-stone-900">山野旬味暖光晚餐</h3>
+                <p class="mt-3 text-sm text-stone-600 leading-relaxed">
+                    嚴選在地小農時令蔬果與山泉鮮食，在溫暖吊燈與原木長桌旁共享私廚無菜單料理（需提前三日預約）。
+                </p>
+                <span class="inline-block mt-4 text-xs font-medium text-aura-600">晚餐時段 18:00 – 20:00 預約制</span>
+            </div>
+
+            <!-- 體驗 3：庭園水瀑與生活選物 -->
+            <div class="bg-white rounded-2xl p-7 border border-aura-100 shadow-sm hover:shadow-md transition-shadow">
+                <div class="w-12 h-12 rounded-2xl bg-aura-100 text-aura-600 flex items-center justify-center mb-5">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                    </svg>
+                </div>
+                <h3 class="font-serif text-xl font-semibold text-stone-900">池畔暮色茶席與選物角</h3>
+                <p class="mt-3 text-sm text-stone-600 leading-relaxed">
+                    大廳設有 AURA 生活選物角落，展售手工陶杯、木質香氛與自家烘焙咖啡豆，把山居的美好氣息帶回家。
+                </p>
+                <span class="inline-block mt-4 text-xs font-medium text-aura-600">全日開放・房客享選物 9 折優惠</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 旅人絮語 Reviews Section -->
+    <section id="reviews" class="py-20 bg-stone-900 text-stone-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-xs font-semibold tracking-widest uppercase text-aura-300">GUEST STORIES</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white mt-2">旅人留下的溫暖絮語</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-7 rounded-2xl bg-stone-800/70 border border-stone-700/70 flex flex-col justify-between">
+                    <div>
+                        <div class="text-aura-300 text-sm mb-3">★★★★★ 5.0</div>
+                        <p class="text-sm text-stone-300 leading-relaxed">
+                            「傍晚抵達時剛好遇見夕陽從大樹後方落下，庭園步道燈跟屋內的暖光同時亮起，畫面美得像一幅畫！早上的手沖咖啡香氣讓人念念不忘。」
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-stone-700/60 flex items-center justify-between text-xs text-stone-400">
+                        <span>台北・林小姐</span>
+                        <span>入住：樟樹夕照閣樓套房</span>
+                    </div>
+                </div>
+
+                <div class="p-7 rounded-2xl bg-stone-800/70 border border-stone-700/70 flex flex-col justify-between">
+                    <div>
+                        <div class="text-aura-300 text-sm mb-3">★★★★★ 5.0</div>
+                        <p class="text-sm text-stone-300 leading-relaxed">
+                            「坐在落地窗長桌旁看著外面的小瀑布水池發呆一整下午，耳邊只有水聲與鳥鳴。房間細節非常有質感，床鋪舒適到一覺到天亮。」
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-stone-700/60 flex items-center justify-between text-xs text-stone-400">
+                        <span>台中・陳先生夫婦</span>
+                        <span>入住：山嵐水岸雙人房</span>
+                    </div>
+                </div>
+
+                <div class="p-7 rounded-2xl bg-stone-800/70 border border-stone-700/70 flex flex-col justify-between">
+                    <div>
+                        <div class="text-aura-300 text-sm mb-3">★★★★★ 5.0</div>
+                        <p class="text-sm text-stone-300 leading-relaxed">
+                            「全家人一起包棟慶祝紀念日，長輩非常喜歡庭院的造景與寬敞明亮的餐廳，離塵不離城，是會想每個季節都回訪的寶藏民宿。」
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-stone-700/60 flex items-center justify-between text-xs text-stone-400">
+                        <span>高雄・許家親友團</span>
+                        <span>入住：莊園慢活包棟方案</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 交通與聯絡資訊 Location & FAQ Section -->
+    <section id="location" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <!-- 聯絡與入住須知 -->
+            <div class="space-y-6">
+                <span class="text-xs font-semibold tracking-widest uppercase text-aura-600">VISIT AURA</span>
+                <h2 class="font-serif text-3xl font-semibold text-stone-900">莊園位置與入住指南</h2>
+                <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
+                    AURA 蒔光隱身於群山環抱的靜謐山谷，園區內備有專屬平面停車位與電動車充電樁，方便自駕旅人輕鬆抵達。
+                </p>
+
+                <div class="space-y-4 pt-2">
+                    <div class="p-4 rounded-2xl bg-white border border-aura-100 flex items-center justify-between gap-4">
+                        <div>
+                            <div class="text-xs text-stone-400">莊園地址 Address</div>
+                            <div id="copy-address-text" class="text-sm font-medium text-stone-800 mt-0.5">南投縣魚池鄉山嵐巷 18 號（AURA 蒔光莊園）</div>
+                        </div>
+                        <button
+                            onclick="copyText('南投縣魚池鄉山嵐巷 18 號（AURA 蒔光莊園）', '已複製莊園地址')"
+                            class="px-3.5 py-2 rounded-xl bg-aura-50 hover:bg-aura-100 text-aura-700 text-xs font-medium shrink-0 transition-colors"
+                        >
+                            複製地址
+                        </button>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-white border border-aura-100 flex items-center justify-between gap-4">
+                        <div>
+                            <div class="text-xs text-stone-400">訂房專線與管家服務 Concierge</div>
+                            <div class="text-sm font-medium text-stone-800 mt-0.5">049-289-8818（服務時間 09:00 – 20:00）</div>
+                        </div>
+                        <button
+                            onclick="copyText('049-289-8818', '已複製管家專線')"
+                            class="px-3.5 py-2 rounded-xl bg-aura-50 hover:bg-aura-100 text-aura-700 text-xs font-medium shrink-0 transition-colors"
+                        >
+                            複製電話
+                        </button>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-white border border-aura-100 grid grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <span class="text-xs text-stone-400 block">入住時間 Check-in</span>
+                            <span class="font-semibold text-stone-800">15:30 後（含迎賓手沖茶點）</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-stone-400 block">退房時間 Check-out</span>
+                            <span class="font-semibold text-stone-800">11:00 前</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 常見問題手風琴 FAQ -->
+            <div class="space-y-4">
+                <h3 class="font-serif text-xl font-semibold text-stone-900 mb-4">旅人常見問題 FAQ</h3>
+
+                <div class="rounded-2xl bg-white border border-aura-100 overflow-hidden">
+                    <button onclick="toggleFaq(1)" class="w-full px-6 py-4 text-left flex items-center justify-between font-medium text-stone-800 text-sm sm:text-base">
+                        <span>請問房價是否包含早餐與下午茶？</span>
+                        <span id="faq-icon-1" class="text-aura-600 text-xl leading-none">+</span>
+                    </button>
+                    <div id="faq-content-1" class="hidden px-6 pb-5 text-sm text-stone-600 leading-relaxed">
+                        是的，所有預訂皆包含入住當日迎賓手作甜點與精品手沖咖啡/山韻茶飲，以及翌日早晨現做的「山居旬味早餐」。
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-white border border-aura-100 overflow-hidden">
+                    <button onclick="toggleFaq(2)" class="w-full px-6 py-4 text-left flex items-center justify-between font-medium text-stone-800 text-sm sm:text-base">
+                        <span>莊園包棟最多可容納幾位旅客？可以使用餐廳長桌嗎？</span>
+                        <span id="faq-icon-2" class="text-aura-600 text-xl leading-none">+</span>
+                    </button>
+                    <div id="faq-content-2" class="hidden px-6 pb-5 text-sm text-stone-600 leading-relaxed">
+                        包棟標準入住為 10 至 12 位（最多可加床至 14 位），包棟期間可獨立使用一樓全景落地窗長桌餐廳、庭園草坪與手沖咖啡吧台空間。
+                    </div>
+                </div>
+
+                <div class="rounded-2xl bg-white border border-aura-100 overflow-hidden">
+                    <button onclick="toggleFaq(3)" class="w-full px-6 py-4 text-left flex items-center justify-between font-medium text-stone-800 text-sm sm:text-base">
+                        <span>是否提供電動車充電設備與接駁服務？</span>
+                        <span id="faq-icon-3" class="text-aura-600 text-xl leading-none">+</span>
+                    </button>
+                    <div id="faq-content-3" class="hidden px-6 pb-5 text-sm text-stone-600 leading-relaxed">
+                        莊園停車場設有 2 座 J1772 / Type 2 目的地充電樁供房客免費預約使用；若搭乘大眾運輸，亦可提前預約鄰近車站付費專車接駁。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 Footer -->
+    <footer class="bg-white border-t border-aura-200/70 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <!-- 頁尾同款品牌圖標 -->
+                <svg class="w-9 h-9 text-aura-500" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M52 88 C32 78 24 56 31 37 C34 29 41 21 44 18 C45 27 52 35 56 44 C61 55 60 68 56 76" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M42 36 C43 56 49 77 58 92 C61 97 64 103 61 105 C58 106 56 99 58 92 C61 81 71 75 82 69 C96 61 100 46 90 37 C83 31 70 33 66 24 C63 17 73 12 71 5 C69 2 67 2 66 2 C68 7 60 12 56 18 C51 26 55 37 68 40 C82 43 87 54 78 65" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M31 46 C37 52 43 55 46 59" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M55 47 C54 55 50 61 49 67" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M77 27 C73 23 75 18 79 14 C82 11 82 7 79 4 C85 8 85 15 80 20 C77 23 76 26 78 28" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div>
+                    <div class="font-semibold text-aura-600 tracking-wider">AURA <span class="font-serif font-normal">蒔光</span></div>
+                    <div class="text-xs text-stone-400">山景暖光現代鄉居民宿</div>
+                </div>
+            </div>
+            <div class="text-xs text-stone-400 text-center sm:text-right">
+                &copy; 2026 AURA 蒔光莊園民宿 All Rights Reserved. 合法民宿登記證號第 618 號
+            </div>
+        </div>
+    </footer>
+
+    <!-- 訂房確認互動視窗 Modal (不使用 alert/confirm) -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-aura-100 relative">
+            <button
+                onclick="closeBookingModal()"
+                class="absolute top-5 right-5 p-2 rounded-full text-stone-400 hover:text-stone-700 hover:bg-stone-100"
+                aria-label="關閉視窗"
+            >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+
+            <div class="inline-block px-3 py-1 rounded-full bg-aura-100 text-aura-700 text-xs font-semibold mb-3">
+                預約明細確認
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-stone-900">完成您的山居預約申請</h3>
+
+            <!-- 試算摘要 -->
+            <div id="modal-booking-summary" class="mt-4 p-4 rounded-xl bg-aura-50 border border-aura-200/70 text-sm space-y-1.5 text-stone-700">
+                <!-- 由 JS 動態填入 -->
+            </div>
+
+            <!-- 旅客資料表單 -->
+            <form id="final-booking-form" onsubmit="submitFinalBooking(event)" class="mt-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-stone-600 mb-1">訂房人姓名 *</label>
+                    <input type="text" id="guest-name" required placeholder="例如：林蒔光" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-aura-400">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-medium text-stone-600 mb-1">聯絡手機 *</label>
+                        <input type="tel" id="guest-phone" required placeholder="0912-345-678" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-aura-400">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-stone-600 mb-1">電子信箱</label>
+                        <input type="email" id="guest-email" placeholder="name@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-aura-400">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-stone-600 mb-1">特殊需求（如：預約私廚晚餐、手沖咖啡豆偏好、慶生佈置）</label>
+                    <textarea id="guest-note" rows="2" placeholder="歡迎告訴管家您的需求..." class="w-full px-3.5 py-2 rounded-xl border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-aura-400"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-aura-500 hover:bg-aura-600 text-white font-medium text-sm shadow-md transition-all">
+                    送出預約單（管家將於 2 小時內與您確認）
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 本地原圖即時載入工具 Modal (讓使用者在預覽器一鍵綁定電腦中的上傳原圖) -->
+    <div id="uploader-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-aura-100 relative">
+            <button
+                onclick="closeImageUploaderModal()"
+                class="absolute top-4 right-4 p-2 rounded-full text-stone-400 hover:text-stone-700 hover:bg-stone-100"
+            >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+            <h3 class="font-serif text-xl font-semibold text-stone-900">載入您的原圖即時預覽</h3>
+            <p class="mt-2 text-xs text-stone-500 leading-relaxed">
+                若線上預覽環境因安全限制未自動顯示本地圖檔，您可在此直接選取電腦中的「民宿照片」與「AURA 蒔光 LOGO」，網頁將立即套用您的高畫質原圖：
+            </p>
+
+            <div class="mt-5 space-y-4">
+                <div class="p-3.5 rounded-xl bg-aura-50 border border-aura-200/70">
+                    <label class="block text-xs font-semibold text-aura-800 mb-1.5">1. 選擇民宿主視覺照片（山景暖光現代鄉居民宿）</label>
+                    <input
+                        type="file"
+                        accept="image/*"
+                        onchange="applyCustomGuesthouseImage(event)"
+                        class="block w-full text-xs text-stone-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-aura-500 file:text-white hover:file:bg-aura-600 cursor-pointer"
+                    >
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-aura-50 border border-aura-200/70">
+                    <label class="block text-xs font-semibold text-aura-800 mb-1.5">2. 選擇品牌 LOGO 圖檔（AURA 蒔光）</label>
+                    <input
+                        type="file"
+                        accept="image/*"
+                        onchange="applyCustomLogoImage(event)"
+                        class="block w-full text-xs text-stone-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-aura-500 file:text-white hover:file:bg-aura-600 cursor-pointer"
+                    >
+                </div>
+            </div>
+
+            <div class="mt-5 flex justify-end">
+                <button onclick="closeImageUploaderModal()" class="px-5 py-2 rounded-xl bg-stone-900 text-white text-xs font-medium hover:bg-stone-800">
+                    完成並返回網頁
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頂部/底部輕量訊息通知 Toast -->
+    <div id="toast-message" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 px-5 py-3.5 rounded-2xl bg-stone-900 text-white text-sm shadow-xl border border-stone-700">
+        <span class="w-2.5 h-2.5 rounded-full bg-aura-400"></span>
+        <span id="toast-text">操作成功</span>
+    </div>
+
+    <script>
+        // 初始化預設入住與退房日期（明日入住、後天退房）
+        window.addEventListener('DOMContentLoaded', () => {
+            // 當網站正式發佈至 GitHub Pages (*.github.io) 或自訂正式網域時，自動隱藏預覽用的「載入原圖」按鈕
+            if (window.location.hostname.endsWith('github.io')) {
+                const desktopBtn = document.getElementById('preview-upload-btn-desktop');
+                const mobileBtn = document.getElementById('preview-upload-btn-mobile');
+                if (desktopBtn) desktopBtn.classList.add('hidden');
+                if (mobileBtn) mobileBtn.classList.add('hidden');
+            }
+
+            const checkinInput = document.getElementById('checkin-date');
+            const checkoutInput = document.getElementById('checkout-date');
+
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(today.getDate() + 1);
+            const dayAfter = new Date(today);
+            dayAfter.setDate(today.getDate() + 2);
+
+            const formatDate = (d) => d.toISOString().split('T')[0];
+
+            checkinInput.min = formatDate(today);
+            checkinInput.value = formatDate(tomorrow);
+            checkoutInput.min = formatDate(tomorrow);
+            checkoutInput.value = formatDate(dayAfter);
+
+            updateEstimate();
+        });
+
+        // 手機版選單開關
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+            menu.classList.toggle('hidden');
+            openIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        }
+
+        // 計算入住晚數與預估金額
+        function calculateStayInfo() {
+            const checkinVal = document.getElementById('checkin-date').value;
+            const checkoutVal = document.getElementById('checkout-date').value;
+            const roomSelect = document.getElementById('room-select');
+            const rate = parseInt(roomSelect.value, 10) || 5800;
+            const roomName = roomSelect.options[roomSelect.selectedIndex].getAttribute('data-name');
+
+            let nights = 1;
+            if (checkinVal && checkoutVal) {
+                const start = new Date(checkinVal);
+                const end = new Date(checkoutVal);
+                const diff = Math.round((end - start) / (1000 * 60 * 60 * 24));
+                if (diff > 0) {
+                    nights = diff;
+                } else {
+                    // 若退房日早於或等於入住日，自動順延一天
+                    const nextDay = new Date(start);
+                    nextDay.setDate(start.getDate() + 1);
+                    document.getElementById('checkout-date').value = nextDay.toISOString().split('T')[0];
+                    nights = 1;
+                }
+            }
+            return {
+                checkin: document.getElementById('checkin-date').value,
+                checkout: document.getElementById('checkout-date').value,
+                nights,
+                rate,
+                total: nights * rate,
+                roomName,
+                guests: document.getElementById('guest-count').value
+            };
+        }
+
+        // 即時更新快速訂房列上的金額提示
+        function updateEstimate() {
+            const info = calculateStayInfo();
+            const totalEl = document.getElementById('estimated-total');
+            const hintContainer = document.getElementById('live-price-hint');
+            if (totalEl && hintContainer) {
+                hintContainer.innerHTML = `預估總額：<span class="font-bold">NT$ ${info.total.toLocaleString()}</span> (${info.nights} 晚)`;
+            }
+        }
+
+        // 點擊房型卡片直接帶入訂房列並開啟預約確認
+        function selectRoomForBooking(priceValue) {
+            const roomSelect = document.getElementById('room-select');
+            roomSelect.value = priceValue;
+            updateEstimate();
+            document.getElementById('booking-bar').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => {
+                openBookingModal();
+            }, 450);
+        }
+
+        // 房型分類篩選
+        function filterRooms(category) {
+            const cards = document.querySelectorAll('.room-card');
+            const btns = document.querySelectorAll('.room-filter-btn');
+
+            btns.forEach(btn => {
+                if (btn.getAttribute('data-filter') === category) {
+                    btn.classList.remove('bg-aura-50', 'text-stone-600');
+                    btn.classList.add('bg-aura-500', 'text-white');
+                } else {
+                    btn.classList.remove('bg-aura-500', 'text-white');
+                    btn.classList.add('bg-aura-50', 'text-stone-600');
+                }
+            });
+
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // 開啟訂房確認視窗
+        function handleBookingPreview(event) {
+            event.preventDefault();
+            openBookingModal();
+        }
+
+        function openBookingModal() {
+            const info = calculateStayInfo();
+            const summaryEl = document.getElementById('modal-booking-summary');
+            summaryEl.innerHTML = `
+                <div class="flex justify-between"><span>預訂房型：</span><strong class="text-stone-900">${info.roomName}</strong></div>
+                <div class="flex justify-between"><span>入住 / 退房：</span><span>${info.checkin} 至 ${info.checkout}（共 ${info.nights} 晚）</span></div>
+                <div class="flex justify-between"><span>入住人數：</span><span>${info.guests}</span></div>
+                <div class="flex justify-between pt-2 border-t border-aura-200 text-base">
+                    <span class="font-medium">預計總金額（含早餐與手沖迎賓席）：</span>
+                    <strong class="text-aura-600">NT$ ${info.total.toLocaleString()}</strong>
+                </div>
+            `;
+            const modal = document.getElementById('booking-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 送出最終預約表單
+        function submitFinalBooking(event) {
+            event.preventDefault();
+            const guestName = document.getElementById('guest-name').value.trim();
+            closeBookingModal();
+            document.getElementById('final-booking-form').reset();
+            showToast(`感謝 ${guestName}！我們已收到您的「AURA 蒔光」預約申請，管家將盡快與您聯繫。`);
+        }
+
+        // FAQ 折疊切換
+        function toggleFaq(index) {
+            const content = document.getElementById(`faq-content-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            const isHidden = content.classList.contains('hidden');
+            content.classList.toggle('hidden');
+            icon.textContent = isHidden ? '−' : '+';
+        }
+
+        // 剪貼簿複製功能 (遵循 iframe 相容規範使用 document.execCommand('copy'))
+        function copyText(textToCopy, successMsg) {
+            try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = textToCopy;
+                tempInput.style.position = 'fixed';
+                tempInput.style.opacity = '0';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast(successMsg);
+            } catch (err) {
+                showToast('複製失敗，請手動選取文字');
+            }
+        }
+
+        // 打開與關閉本地圖片載入視窗
+        function openImageUploaderModal() {
+            const modal = document.getElementById('uploader-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeImageUploaderModal() {
+            const modal = document.getElementById('uploader-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 即時套用使用者選擇的民宿實景圖片
+        function applyCustomGuesthouseImage(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const objectUrl = URL.createObjectURL(file);
+            document.getElementById('hero-guesthouse-img').src = objectUrl;
+            document.getElementById('about-guesthouse-img').src = objectUrl;
+            showToast('已套用您的民宿實景原圖！');
+        }
+
+        // 即時套用使用者選擇的 LOGO 圖片
+        function applyCustomLogoImage(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const objectUrl = URL.createObjectURL(file);
+            const logoImg = document.getElementById('brand-logo-img');
+            const logoSvg = document.getElementById('brand-logo-svg');
+            logoImg.src = objectUrl;
+            logoImg.classList.remove('hidden');
+            logoSvg.classList.add('hidden');
+            showToast('已套用您的 AURA 蒔光 LOGO 原圖！');
+        }
+
+        // 顯示 Toast 提示訊息
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast-message');
+            const text = document.getElementById('toast-text');
+            text.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3800);
+        }
+    </script>
+</body>
+</html>
